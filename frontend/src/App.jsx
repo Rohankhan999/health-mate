@@ -1,13 +1,13 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import Navbar from "./components/Navbar";
+// import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import About from "./pages/About";
 import Features from "./pages/Features";
 import Contact from "./pages/Contact";
-import Profile from "./pages/Profile.jsx";
+// import Profile from "./pages/Profile.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import UploadReport from "./pages/UploadReport.jsx";
@@ -17,7 +17,7 @@ import Timeline from "./pages/Timeline.jsx";
 function App() {
   return (
     <Router>
-      <Navbar />
+      {/* <Navbar /> */}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/features" element={<Features />} />

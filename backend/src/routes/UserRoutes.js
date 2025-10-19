@@ -4,11 +4,15 @@ import protect from "../middlewares/authMiddleware.js";
 
 const router = express.Router();
 
+console.log("running...")
+
+router.get("/main", (req,res) => res.send("run"));
+
 // Register new user
 router.post("/register", registerUser);
 
 // Login existing user
-router.post("/login", authUser);
+router.post("/users/login", authUser);
 
 // Get user profile (protected route)
 router.get("/profile", protect, (req, res) => {

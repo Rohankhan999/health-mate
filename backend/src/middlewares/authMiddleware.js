@@ -2,6 +2,8 @@ import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 
 const protect = async (req, res, next) => {
+  console.log(req);
+  
   try {
     let token;
 
@@ -11,6 +13,8 @@ const protect = async (req, res, next) => {
 
       // ✅ Verify token
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      console.log(decoded);
+      
 
       // ✅ Get user info (without password)
       req.user = await User.findById(decoded.id).select("-password");

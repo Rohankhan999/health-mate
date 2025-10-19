@@ -8,16 +8,34 @@ export default function Login() {
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const res = await API.post("/login", { email, password });
-      localStorage.setItem("token", res.data.token);
-      alert("Login successful!");
-      navigate("/dashboard"); // redirect to profile
-    } catch (err) {
-      alert(err.response?.data?.message || "Login failed");
-    }
-  };
+  e.preventDefault();
+  try {
+    const res = await API.post("users/login", { email, password });
+
+    console.log("Full response:", res.data);
+
+    // Destructure correctly
+    const { _id, name, email: userEmail, token } = res.data;
+    console.log("Token:", token);
+    console.log("User ID:", _id);
+    console.log("User Name:", name);
+    console.log("User Email:", userEmail);
+
+    // Store token and user data
+    localStorage.setItem("token", token);
+    localStorage.setItem("userId", _id);
+    localStorage.setItem("user", JSON.stringify({ _id, name, email: userEmail }));
+
+    alert("Login successful!");
+    navigate("/dashboard");
+  } catch (err) {
+    console.error("Login error:", err.response || err);
+    alert(err.response?.data?.message || "Login failed");
+  }
+};
+
+
+
 
   return (
     <div className="flex items-center justify-center h-screen bg-gray-100 px-4">
